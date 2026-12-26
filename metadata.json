@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S. Edge Assistant",
+  "description": "Voice-interactive J.A.R.V.I.S. command center and local Windows Microsoft Edge multi-profile automation assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

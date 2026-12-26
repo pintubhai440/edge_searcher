@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #040812;
+    color: #f1f5f9;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 163, 184, 0.38);
+  }
+}
+
+/* Precision aerospace background grid with restrained atmospheric lighting */
+.hud-canvas-bg {
+  background-color: #040812;
+  background-image:
+    radial-gradient(ellipse 72% 42% at 50% -6%, rgba(56, 189, 248, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 32% at 88% 14%, rgba(14, 165, 233, 0.06), transparent 65%),
+    radial-gradient(ellipse 42% 30% at 12% 88%, rgba(245, 158, 11, 0.04), transparent 65%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Single-elevation translucent glass surface */
+.hud-panel {
+  background: linear-gradient(180deg, rgba(13, 22, 41, 0.9) 0%, rgba(8, 14, 28, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 22px 46px -28px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-panel:hover {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes reactor-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reactor-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes reactor-breathe {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sweep-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.reactor-cw {
+  animation: reactor-spin-cw 28s linear infinite;
+}
+
+.reactor-cw-fast {
+  animation: reactor-spin-cw 7.5s linear infinite;
+}
+
+.reactor-ccw {
+  animation: reactor-spin-ccw 17s linear infinite;
+}
+
+.reactor-ccw-slow {
+  animation: reactor-spin-ccw 40s linear infinite;
+}
+
+.reactor-breathe {
+  animation: reactor-breathe 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-panel-enter {
+  animation: panel-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-1 {
+  animation: panel-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) 45ms both;
+}
+
+.animate-stagger-2 {
+  animation: panel-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.animate-stagger-3 {
+  animation: panel-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) 135ms both;
+}
+
+.animate-message-enter {
+  animation: message-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wave-bar {
+  animation: wave-bar 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-sweep-x {
+  animation: sweep-x 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-radar-ping {
+  animation: radar-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-cw,
+  .reactor-cw-fast,
+  .reactor-ccw,
+  .reactor-ccw-slow,
+  .reactor-breathe,
+  .animate-panel-enter,
+  .animate-stagger-1,
+  .animate-stagger-2,
+  .animate-stagger-3,
+  .animate-message-enter,
+  .animate-wave-bar,
+  .animate-sweep-x,
+  .animate-radar-ping {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
